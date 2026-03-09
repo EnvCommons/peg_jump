@@ -52,7 +52,7 @@ class PegJumpEnvironment(Environment):
     async def get_prompt(self):
         self.ta_env.reset(num_players=1, seed=self.config.seed)
         _, obs = self.ta_env.get_observation()
-        obs_text = obs if isinstance(obs, str) else str(obs)
+        obs_text = obs if isinstance(obs, str) else (str(obs[-1][1]) if isinstance(obs, list) and obs and isinstance(obs[-1], tuple) and len(obs[-1]) >= 2 else str(obs))
         prompt = f"You are playing Peg Jump (Peg Solitaire).\n\n{obs_text}\n\nUse the jump tool to move a peg. A peg jumps over an adjacent peg into an empty hole, removing the jumped peg.\nGoal: Leave as few pegs as possible (ideally just one)."
         return [TextBlock(text=prompt)]
 
@@ -90,7 +90,7 @@ class PegJumpEnvironment(Environment):
             )
 
         _, obs = self.ta_env.get_observation()
-        obs_text = obs if isinstance(obs, str) else str(obs)
+        obs_text = obs if isinstance(obs, str) else (str(obs[-1][1]) if isinstance(obs, list) and obs and isinstance(obs[-1], tuple) and len(obs[-1]) >= 2 else str(obs))
         return ToolOutput(
             blocks=[TextBlock(text=obs_text)],
             metadata={"turn": self.turn_count},
